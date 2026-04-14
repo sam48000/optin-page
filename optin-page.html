@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootcamp Limitless 2.0 – Jody & Jean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', Helvetica, sans-serif;
+      background: #0a0000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* ─── TOP BAR ─── */
+    .topbar {
+      background: #000;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ccc;
+    }
+    .topbar strong { color: #fff; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #000;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://www.libertywebi.com/hosted/images/18/b598202d5f4f498d4af14a9b60dd74/SANS-NOMS_ROUGE_LARGE.png');
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.55;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.1) 100%);
+      z-index: 1;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      width: 100%;
+    }
+    .hero-left { flex: 0 0 55%; max-width: 55%; }
+    .hero-right {
+      flex: 0 0 42%;
+      max-width: 42%;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-right img { width: 100%; max-width: 480px; }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.75rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 .red { color: #d21100; }
+
+    .hero-tags {
+      margin-bottom: 28px;
+    }
+    .hero-tags p {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      line-height: 2;
+    }
+
+    /* ─── CTA BUTTON ─── */
+    .btn-hero {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(180deg, #d21100 0%, #710b01 100%);
+      color: #fff;
+      padding: 18px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 1px 1px 17px rgba(153,15,2,0.54);
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      max-width: 420px;
+    }
+    .btn-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 1px 4px 28px rgba(210,17,0,0.7);
+    }
+    .btn-hero .btn-main { font-size: 1rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .btn-hero .btn-sub  { font-size: 0.72rem; font-weight: 400; opacity: 0.85; margin-top: 4px; letter-spacing: 1px; }
+    .btn-hero .arrow {
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* ─── PROOF BAR ─── */
+    .proof-bar {
+      background: rgba(0,0,0,0.75);
+      padding: 22px 30px;
+    }
+    .proof-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .proof-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px 28px;
+      text-align: center;
+      min-width: 180px;
+      flex: 1;
+      max-width: 260px;
+    }
+    .proof-item .pi-icon { font-size: 1.4rem; margin-bottom: 4px; }
+    .proof-item .pi-number { font-size: 1.25rem; font-weight: 800; color: #fff; }
+    .proof-item .pi-label  { font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.4; }
+    .proof-item .stars { color: #f5c518; font-size: 1rem; margin-bottom: 2px; }
+
+    /* ─── OPTIN FORM (inline, no separate section) ─── */
+    .optin-section {
+      background: linear-gradient(180deg, #1a0000 0%, #2e0300 50%, #1a0000 100%);
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .optin-section h2 {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+      color: #fff;
+    }
+    .optin-section h2 span { color: #d21100; }
+    .optin-box {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 40px 36px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group input {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      background: #fff;
+      color: #222;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: #d21100; }
+    .form-group input::placeholder { color: #999; }
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(180deg, #d21100 0%, #710b01 100%);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 1px 1px 17px rgba(153,15,2,0.54);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(210,17,0,0.65);
+    }
+    .btn-submit .sub { font-size: 0.68rem; font-weight: 400; opacity: 0.8; letter-spacing: 1px; }
+    .form-note { margin-top: 12px; font-size: 0.72rem; color: rgba(255,255,255,0.4); }
+
+    /* ─── CONTENT SECTIONS ─── */
+    .content-section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 30px;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d21100;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .section-title span { color: #d21100; }
+    .section-bar {
+      width: 60px; height: 5px;
+      background: #d21100;
+      margin: 14px 0 30px;
+      border-radius: 3px;
+    }
+
+    /* ─── LEARN LIST ─── */
+    .learn-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .learn-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .learn-list li:last-child { border-bottom: none; }
+    .learn-list .check {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: #d21100;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+      margin-top: 1px;
+    }
+
+    /* ─── SECTION BG VARIANTS ─── */
+    .bg-dark  { background: #070000; }
+    .bg-red   { background: linear-gradient(180deg, #1e0000 0%, #0d0000 100%); }
+    .bg-black { background: #000; }
+
+    /* ─── ABOUT ─── */
+    .about-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-photo-wrap {
+      flex: 0 0 280px; max-width: 280px;
+      margin: 0 auto;
+    }
+    .about-photo-wrap img {
+      width: 100%;
+      border-radius: 12px;
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+    .about-text { flex: 1; min-width: 240px; }
+    .about-text p { color: rgba(255,255,255,0.8); font-size: 0.92rem; margin-bottom: 14px; line-height: 1.7; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testi-intro {
+      text-align: center;
+      padding: 50px 20px 0;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .testi-intro p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 560px;
+      margin: 14px auto 0;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 860px;
+      margin: 40px auto 0;
+      padding: 0 30px;
+    }
+    .testi-card {
+      background: #0d0000;
+      border: 1px solid rgba(210,17,0,0.25);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .testi-card:hover { border-color: rgba(210,17,0,0.6); }
+    .testi-card img { width: 100%; height: auto; object-fit: cover; }
+    .testi-card .testi-info {
+      padding: 16px 18px;
+    }
+    .testi-card .testi-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .testi-card .testi-amount {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #d21100;
+      margin: 4px 0;
+    }
+
+    /* ─── SECOND CTA SECTION ─── */
+    .cta-bottom {
+      background: linear-gradient(180deg, #0d0000 0%, #1e0000 100%);
+      padding: 70px 20px;
+      text-align: center;
+    }
+    .cta-bottom h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .cta-bottom h2 span { color: #d21100; }
+    .cta-bottom p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 500px;
+      margin: 0 auto 30px;
+    }
+    .btn-cta-large {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(180deg, #d21100 0%, #710b01 100%);
+      color: #fff;
+      padding: 20px 50px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 1px 1px 17px rgba(153,15,2,0.54);
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-cta-large:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(210,17,0,0.7);
+    }
+    .btn-cta-large .sub { font-size: 0.7rem; font-weight: 400; opacity: 0.8; margin-top: 4px; }
+    .urgency-note {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #000;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.73rem;
+      color: rgba(255,255,255,0.35);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer a { color: rgba(255,255,255,0.45); text-decoration: underline; }
+    footer a:hover { color: #fff; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 700px) {
+      .hero-inner { flex-direction: column; padding: 40px 20px; }
+      .hero-left, .hero-right { flex: 0 0 100%; max-width: 100%; }
+      .hero-right { order: -1; }
+      .hero-right img { max-width: 280px; margin: 0 auto; }
+      .about-photo-wrap { flex: 0 0 100%; max-width: 100%; }
+      .testi-grid { padding: 0 16px; }
+      .optin-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    — Challenge en ligne <strong>100% GRATUIT</strong> —
+  </div>
+
+  <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+
+      <!-- LEFT: texte -->
+      <div class="hero-left">
+        <h1>
+          LA MÉTHODE UTILISÉE PAR<br>
+          <span class="red">+7000 ENTREPRENEURS</span><br>
+          POUR VIVRE<br>
+          CONFORTABLEMENT DE<br>
+          LEUR PASSION
+        </h1>
+        <div class="hero-tags">
+          <p>POUR TOUTES LES NICHES</p>
+          <p>MÊME LES PLUS "BIZARRES"</p>
+          <p>MÊME SANS GROSSE AUDIENCE</p>
+        </div>
+        <a href="#optin" class="btn-hero">
+          <span class="btn-main">
+            JE RÉSERVE MA PLACE GRATUITE
+            <span class="arrow">→</span>
+          </span>
+          <span class="btn-sub">DU DIMANCHE 01 AU 05 FEVRIER 2026</span>
+        </a>
+      </div>
+
+      <!-- RIGHT: mockup -->
+      <div class="hero-right">
+        <img
+          src="https://www.libertywebi.com/hosted/images/da/94aa3950e344f5842ad9d23aa88db3/MOCK-UP-LIMITLESS-1-.png"
+          alt="Bootcamp Limitless – Mockup"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROOF BAR -->
+  <div class="proof-bar">
+    <div class="proof-bar-inner">
+      <div class="proof-item">
+        <div class="pi-icon">💰</div>
+        <div class="pi-number">+50M d'€ générés</div>
+        <div class="pi-label">par webinaire</div>
+      </div>
+      <div class="proof-item">
+        <div class="stars">★★★★★</div>
+        <div class="pi-number">Noté 4,7/5</div>
+        <div class="pi-label">+300 avis Trustpilot</div>
+      </div>
+      <div class="proof-item">
+        <div class="pi-icon">🎓</div>
+        <div class="pi-number">+7000 élèves</div>
+        <div class="pi-label">accompagnés</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ OPTIN ═══════════════════════════════════ -->
+  <section class="optin-section" id="optin">
+    <h2>Entrez vos informations et rejoignez<br><span>le CHALLENGE</span></h2>
+    <div class="optin-box">
+      <!--
+        SYSTEME.IO : Remplacez ce bloc <form> par votre code embed systeme.io
+      -->
+      <form action="#" method="post">
+        <div class="form-group">
+          <input type="text" name="prenom" placeholder="Votre Prénom" required />
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="Votre Adresse Email" required />
+        </div>
+        <button type="submit" class="btn-submit">
+          <span>S'INSCRIRE GRATUITEMENT</span>
+          <span class="sub">DU DIMANCHE 01 AU 05 FEVRIER 2026</span>
+        </button>
+      </form>
+      <p class="form-note">Vos informations sont protégées. Aucun spam.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SECTION 1 : TRANSFORMER VOTRE EXPERTISE ════════════════ -->
+  <div class="bg-dark">
+    <div class="content-section">
+      <div class="section-label">Jour 1</div>
+      <h2 class="section-title">COMMENT TRANSFORMER<br><span>VOTRE EXPERTISE EN REVENUS</span></h2>
+      <div class="section-bar"></div>
+      <ul class="learn-list">
+        <li>
+          <span class="check">✓</span>
+          <span>Identifier votre expertise monétisable (même si elle vous semble banale)</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Méthode pour faire votre première vente sans audience ni système complexe</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Le système en 3 étapes utilisé par des centaines d'entrepreneurs dans des niches différentes</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Arrêter de vendre votre temps et passer à un modèle scalable</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SECTION 2 : PENSER COMME UN ENTREPRENEUR ═══════════════ -->
+  <div class="bg-red">
+    <div class="content-section">
+      <div class="section-label">Jour 2</div>
+      <h2 class="section-title">COMMENT <span>PENSER COMME UN<br>ENTREPRENEUR</span> QUI RÉUSSIT</h2>
+      <div class="section-bar"></div>
+      <ul class="learn-list">
+        <li>
+          <span class="check">✓</span>
+          <span>Les 5 erreurs qui empêchent 90% des gens de monétiser leur expertise</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Passer de la mentalité "je ne suis pas assez légitime" à une mentalité entrepreneuriale</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Attendre d'être "prêt" = perdre des années de revenus potentiels</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Le déclic qui transforme votre rapport à votre propre valeur</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ ABOUT / PHOTO ═══════════════════════════════ -->
+  <div class="bg-black">
+    <div class="content-section">
+      <div class="about-inner">
+        <div class="about-photo-wrap">
+          <img
+            src="https://www.libertywebi.com/hosted/images/3b/bf72de9ac44e9bb21b0ee6debe3d7f/Copie-de-Copie-de-FHL2023_AwardWinners-0452-2.jpg"
+            alt="Jean Hollaender & Jody Cavalié"
+          />
+        </div>
+        <div class="about-text">
+          <div class="section-label">Vos formateurs</div>
+          <h2 class="section-title">L'ACADÉMIE<br><span>LIMITLESS</span></h2>
+          <div class="section-bar"></div>
+          <p>
+            Jean Hollaender &amp; Jody Cavalié sont les premiers Français à avoir généré
+            <strong>plus de 50 millions d'euros</strong> uniquement grâce à des webinaires en ligne.
+          </p>
+          <p>
+            À travers leur Académie, ils ont accompagné <strong>+7 000 élèves</strong> à travers des
+            dizaines de niches différentes — même les plus atypiques — et même en partant de zéro,
+            sans audience et sans budget pub.
+          </p>
+          <p>
+            Leur méthode est notée <strong>4,7/5 sur Trustpilot</strong> avec plus de 300 avis vérifiés.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ TESTIMONIALS ═══════════════════════════════ -->
+  <div class="bg-dark" style="padding-bottom: 60px;">
+    <div class="testi-intro">
+      <h2 class="section-title" style="text-align:center;">
+        VOICI LEURS RÉSULTATS <span>MAINTENANT</span><br>
+        AVEC LE SYSTÈME QUE TU VAS DÉCOUVRIR
+      </h2>
+      <div class="section-bar" style="margin: 14px auto 0;"></div>
+      <p>Les résultats des challengers</p>
+    </div>
+
+    <div class="testi-grid">
+      <!-- Fabien -->
+      <div class="testi-card">
+        <img src="https://www.libertywebi.com/hosted/images/79/ac4f423f914a62baf6170a26351c59/testi-LW-1.png" alt="Témoignage Fabien" />
+        <div class="testi-info">
+          <div class="testi-name">Fabien</div>
+          <div class="testi-amount">80 000 € en 1 semaine</div>
+        </div>
+      </div>
+      <!-- Sandrine -->
+      <div class="testi-card">
+        <img src="https://www.libertywebi.com/hosted/images/75/cfb234c28f489d988a3fafdcc92229/2-sandriine.png" alt="Témoignage Sandrine" />
+        <div class="testi-info">
+          <div class="testi-name">Sandrine</div>
+          <div class="testi-amount">10 000 € en 1 Mois</div>
+        </div>
+      </div>
+      <!-- Olivier -->
+      <div class="testi-card">
+        <img src="https://www.libertywebi.com/hosted/images/38/13b0b3a26b4ac9af41a885435a49d1/IMG_7159.jpg" alt="Témoignage Olivier" />
+        <div class="testi-info">
+          <div class="testi-name">Olivier</div>
+          <div class="testi-amount">117 000 € en 1 Mois</div>
+        </div>
+      </div>
+      <!-- Mariama -->
+      <div class="testi-card">
+        <img src="https://www.libertywebi.com/hosted/images/a6/9aa2cc6a1840318ea2c56fca8ef641/telechargement---2024-09-18T065743.068.png" alt="Témoignage Mariama" />
+        <div class="testi-info">
+          <div class="testi-name">Mariama</div>
+          <div class="testi-amount">10 000 € en 1 mois</div>
+        </div>
+      </div>
+      <!-- Gabriel -->
+      <div class="testi-card">
+        <img src="https://www.libertywebi.com/hosted/images/3d/d4967c0f0947389a91c87d5785945a/Gabriel.png" alt="Témoignage Gabriel" />
+        <div class="testi-info">
+          <div class="testi-name">Gabriel</div>
+          <div class="testi-amount">61 000 € de CA</div>
+        </div>
+      </div>
+      <!-- Dylan -->
+      <div class="testi-card">
+        <img src="https://www.libertywebi.com/hosted/images/c7/f1dade490c41e5901c39cabf92fa12/Testi-7.png" alt="Témoignage Dylan" />
+        <div class="testi-info">
+          <div class="testi-name">Dylan</div>
+          <div class="testi-amount">6 000 € en 1 Webinaire</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ BOTTOM CTA ════════════════════════════════ -->
+  <section class="cta-bottom">
+    <h2>SÉCURISEZ<br><span>VOTRE PLACE GRATUITE</span></h2>
+    <p>Rejoignez les +7 000 entrepreneurs qui ont déjà transformé leur passion en revenus réels.</p>
+    <a href="#optin" class="btn-cta-large">
+      <span>JE SÉCURISE MA PLACE (GRATUITEMENT)</span>
+      <span class="sub">DU DIMANCHE 01 AU 05 FEVRIER 2026</span>
+    </a>
+    <p class="urgency-note">⚠ Places limitées — Accès 100% gratuit</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Académie Limitless – Tous droits réservés</p>
+    <p style="margin-top:8px;">
+      <a href="#">Politique de confidentialité</a> ·
+      <a href="#">Mentions légales</a> ·
+      <a href="#">Contact</a>
+    </p>
+  </footer>
+
+</body>
+</html>
